@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page">
+        <section class="panel">
+            <h1>🐍 Snake Water Gun 🔫</h1>
+            <p class="subtitle">Pick your weapon and challenge the computer. Snake drinks Water, Water soaks Gun, Gun shoots Snake.</p>
+
+            <div class="choices">
+                <button class="choice-btn" type="button" onclick="play('Snake')">
+                    <span>🐍</span>
+                    Snake
+                </button>
+                <button class="choice-btn" type="button" onclick="play('Water')">
+                    <span>💧</span>
+                    Water
+                </button>
+                <button class="choice-btn" type="button" onclick="play('Gun')">
+                    <span>🔫</span>
+                    Gun
+                </button>
+            </div>
+
+            <div class="scoreboard">
+                <div class="score-card">
+                    <strong>Your Score</strong>
+                    <div id="playerScore" class="value">0</div>
+                </div>
+                <div class="score-card">
+                    <strong>Computer</strong>
+                    <div id="computerScore" class="value">0</div>
+                </div>
+                <div class="score-card">
+                    <strong>Rounds</strong>
+                    <div id="roundCount" class="value">0</div>
+                </div>
+            </div>
+
+            <div id="details">Choose an option to start the game.</div>
+            <div id="result" class="result-draw">Ready when you are.</div>
+            <p class="footer">Tap a choice and watch the result animate into place.</p>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

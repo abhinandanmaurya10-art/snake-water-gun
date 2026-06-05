@@ -1,0 +1,211 @@
+        :root {
+            --bg-start: #08181f;
+            --bg-end: #0f3a51;
+            --panel: rgba(11, 36, 55, 0.96);
+            --card: rgba(255, 255, 255, 0.08);
+            --text: #edf7ff;
+            --muted: rgba(237, 247, 255, 0.74);
+            --win: #99ff9d;
+            --lose: #ff8fa0;
+            --draw: #ffd77d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top left, rgba(117, 211, 255, 0.14), transparent 22%),
+                        radial-gradient(circle at bottom right, rgba(255, 223, 125, 0.12), transparent 24%),
+                        linear-gradient(135deg, var(--bg-start), var(--bg-end));
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(112, 214, 255, 0.18), transparent 16%),
+                        radial-gradient(circle at 80% 10%, rgba(116, 199, 162, 0.16), transparent 18%),
+                        radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.08), transparent 20%);
+            pointer-events: none;
+        }
+
+        .page {
+            width: min(100%, 560px);
+            padding: 24px;
+        }
+
+        .panel {
+            position: relative;
+            padding: 36px 32px 28px;
+            background: var(--panel);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+            animation: slideIn 0.8s ease forwards;
+        }
+
+        .panel::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, rgba(117, 211, 255, 0.08), transparent 30%, rgba(255, 255, 255, 0.04));
+            pointer-events: none;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 3.4vw, 2.8rem);
+            letter-spacing: 0.04em;
+            margin-bottom: 16px;
+            text-align: center;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 28px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .choice-btn {
+            border: none;
+            border-radius: 18px;
+            padding: 18px 14px;
+            background: linear-gradient(135deg, rgba(117, 211, 255, 0.18), rgba(255, 255, 255, 0.08));
+            color: var(--text);
+            cursor: pointer;
+            box-shadow: 0 18px 28px rgba(0, 0, 0, 0.17);
+            transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 96px;
+        }
+
+        .choice-btn span {
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 38px rgba(0, 0, 0, 0.22);
+            background: linear-gradient(135deg, rgba(117, 211, 255, 0.28), rgba(255, 255, 255, 0.16));
+        }
+
+        .choice-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .score-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 18px 16px;
+            text-align: center;
+        }
+
+        .score-card strong {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .score-card .value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+        }
+
+        #details,
+        #result {
+            border-radius: 22px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 16px;
+            min-height: 72px;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.36s ease;
+        }
+
+        #details {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        #result {
+            font-size: 1.16rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .result-win {
+            color: var(--win);
+        }
+
+        .result-lose {
+            color: var(--lose);
+        }
+
+        .result-draw {
+            color: var(--draw);
+        }
+
+        .fade {
+            animation: pulse 0.4s ease;
+        }
+
+        .footer {
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(26px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.01); }
+            100% { transform: scale(1); }
+        }
